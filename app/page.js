@@ -80,8 +80,10 @@ function Hero() {
           </div>
 
           {/* RIGHT — USA Map */}
-          <div className="relative lg:col-span-5 h-[340px] sm:h-[400px] lg:h-[440px] animate-float">
-            <UsaMap />
+          <div className="relative lg:col-span-5 flex items-center justify-center">
+            <div className="w-full animate-float">
+              <UsaMap />
+            </div>
           </div>
         </div>
 
@@ -176,7 +178,7 @@ function FeaturedSection() {
           className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide snap-x snap-mandatory scroll-smooth focus:outline-none"
         >
           {FEATURED_PLACES.slice(0, 6).map((p, i) => (
-            <div key={p.id} className="snap-start shrink-0 w-[calc((100%-4*1rem)/5)] min-w-[220px]">
+            <div key={p.id} className="snap-start shrink-0 w-[calc((100%-3*1rem)/4)] min-w-[260px]">
               <PlaceCard place={p} priority={i < 3} />
             </div>
           ))}
