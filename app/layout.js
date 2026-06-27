@@ -2,13 +2,32 @@ import './globals.css'
 import { Providers } from './providers'
 
 export const metadata = {
-  title: 'LocalAtlas — Discover Local Places Across America',
-  description: 'Find the best restaurants, hotels, shops, and services across the United States. LocalAtlas is your premium guide to local discovery.',
+  metadataBase: new URL('https://localatlas.com'),
+  title: {
+    default: 'LocalAtlas — Discover Places Across America',
+    template: '%s · LocalAtlas',
+  },
+  description: 'Discover 20M+ restaurants, hotels, hospitals, parks and local businesses across all 50 states. Powered by OpenStreetMap.',
+  keywords: ['local business', 'directory', 'USA', 'restaurants', 'hotels', 'OpenStreetMap', 'places'],
+  openGraph: {
+    type: 'website',
+    siteName: 'LocalAtlas',
+    title: 'LocalAtlas — Discover Places Across America',
+    description: 'Discover 20M+ places across the United States.',
+    images: ['/og-image.png'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'LocalAtlas',
+    description: 'Discover Places Across America',
+    images: ['/og-image.png'],
+  },
+  robots: { index: true, follow: true },
 }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

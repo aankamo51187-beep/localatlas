@@ -1,0 +1,182 @@
+// Centralized placeholder data for LocalAtlas
+// Designed to be swapped with real data from PostgreSQL + PostGIS later.
+
+export const STATS = [
+  { label: 'Places', value: '20M+', color: 'blue' },
+  { label: 'States', value: '50', color: 'sky' },
+  { label: 'Cities', value: '25K+', color: 'emerald' },
+  { label: 'Categories', value: '300+', color: 'amber' },
+]
+
+export const QUICK_CATEGORIES = [
+  { name: 'Restaurants', icon: 'UtensilsCrossed', color: '#F97316' },
+  { name: 'Hotels', icon: 'Hotel', color: '#3B82F6' },
+  { name: 'Hospitals', icon: 'HeartPulse', color: '#EF4444' },
+  { name: 'Parks', icon: 'Trees', color: '#22C55E' },
+  { name: 'Gas Stations', icon: 'Fuel', color: '#EAB308' },
+]
+
+export const CATEGORIES = [
+  { slug: 'restaurants', name: 'Restaurants', icon: 'UtensilsCrossed', count: '245K Places', color: '#F97316' },
+  { slug: 'cafes', name: 'Cafes', icon: 'Coffee', count: '82K Places', color: '#A855F7' },
+  { slug: 'hotels', name: 'Hotels', icon: 'Hotel', count: '34K Places', color: '#2563EB' },
+  { slug: 'hospitals', name: 'Hospitals', icon: 'HeartPulse', count: '12K Places', color: '#EF4444' },
+  { slug: 'parks', name: 'Parks', icon: 'Trees', count: '18K Places', color: '#22C55E' },
+  { slug: 'gas-stations', name: 'Gas Stations', icon: 'Fuel', count: '28K Places', color: '#0EA5E9' },
+  { slug: 'schools', name: 'Schools', icon: 'GraduationCap', count: '22K Places', color: '#8B5CF6' },
+  { slug: 'shopping', name: 'Shopping', icon: 'ShoppingBag', count: '27K Places', color: '#EC4899' },
+  { slug: 'banks', name: 'Banks', icon: 'Landmark', count: '15K Places', color: '#14B8A6' },
+  { slug: 'more', name: 'More', icon: 'MoreHorizontal', count: 'View all', color: '#64748B' },
+]
+
+export const FEATURED_PLACES = [
+  {
+    id: 'starbucks-chicago',
+    name: 'Starbucks',
+    category: 'Cafe',
+    location: 'Chicago, IL',
+    rating: 4.8,
+    reviews: 1200,
+    open: true,
+    image: 'https://images.pexels.com/photos/3952080/pexels-photo-3952080.jpeg',
+  },
+  {
+    id: 'grand-hyatt-ny',
+    name: 'Grand Hyatt Hotel',
+    category: 'Hotel',
+    location: 'New York, NY',
+    rating: 4.7,
+    reviews: 890,
+    open: true,
+    image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa',
+  },
+  {
+    id: 'cleveland-clinic',
+    name: 'Cleveland Clinic',
+    category: 'Hospital',
+    location: 'Cleveland, OH',
+    rating: 4.9,
+    reviews: 2100,
+    open: true,
+    image: 'https://images.pexels.com/photos/31499386/pexels-photo-31499386.jpeg',
+  },
+  {
+    id: 'central-park',
+    name: 'Central Park',
+    category: 'Park',
+    location: 'New York, NY',
+    rating: 4.8,
+    reviews: 3400,
+    open: true,
+    image: 'https://images.unsplash.com/photo-1568480289356-5a75d0fd47fc',
+  },
+  {
+    id: 'shell-houston',
+    name: 'Shell Gas Station',
+    category: 'Fuel',
+    location: 'Houston, TX',
+    rating: 4.5,
+    reviews: 780,
+    open: true,
+    image: 'https://images.unsplash.com/photo-1545459720-aac8509eb02c?q=80&w=1600',
+  },
+  {
+    id: 'copper-lantern',
+    name: 'The Copper Lantern',
+    category: 'Restaurant',
+    location: 'Brooklyn, NY',
+    rating: 4.9,
+    reviews: 1284,
+    open: true,
+    image: 'https://images.pexels.com/photos/2387675/pexels-photo-2387675.jpeg',
+  },
+  {
+    id: 'atlas-mercantile',
+    name: 'Atlas Mercantile',
+    category: 'Shopping',
+    location: 'SoHo, New York',
+    rating: 4.6,
+    reviews: 538,
+    open: false,
+    image: 'https://images.unsplash.com/photo-1481437156560-3205f6a55735',
+  },
+]
+
+export const POPULAR_CITIES = [
+  { slug: 'new-york', name: 'New York', state: 'New York', count: '92,430', image: 'https://images.unsplash.com/photo-1541336032412-2048a678540d' },
+  { slug: 'los-angeles', name: 'Los Angeles', state: 'California', count: '74,120', image: 'https://images.pexels.com/photos/35291216/pexels-photo-35291216.jpeg' },
+  { slug: 'chicago', name: 'Chicago', state: 'Illinois', count: '58,940', image: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df' },
+  { slug: 'houston', name: 'Houston', state: 'Texas', count: '46,720', image: 'https://images.unsplash.com/photo-1557335200-a65f7f032602' },
+  { slug: 'miami', name: 'Miami', state: 'Florida', count: '46,210', image: 'https://images.unsplash.com/photo-1535498730771-e735b998cd64' },
+  { slug: 'seattle', name: 'Seattle', state: 'Washington', count: '38,780', image: 'https://images.unsplash.com/photo-1502175353174-a7a70e73b362' },
+]
+
+export const POPULAR_STATES = [
+  { slug: 'california', name: 'California', count: '2.1M', image: 'https://images.unsplash.com/photo-1450149632596-3ef25a62011a' },
+  { slug: 'florida', name: 'Florida', count: '1.4M', image: 'https://images.unsplash.com/photo-1513907404652-d138942b8859' },
+  { slug: 'texas', name: 'Texas', count: '1.8M', image: 'https://images.unsplash.com/photo-1557335200-a65f7f032602' },
+  { slug: 'new-york', name: 'New York', count: '1.6M', image: 'https://images.unsplash.com/photo-1518235506717-e1ed3306a89b' },
+  { slug: 'illinois', name: 'Illinois', count: '780K', image: 'https://images.unsplash.com/photo-1597933534024-debb6104af15' },
+  { slug: 'washington', name: 'Washington', count: '512K', image: 'https://images.unsplash.com/photo-1502175353174-a7a70e73b362' },
+]
+
+export const RECENTLY_ADDED = [
+  { id: 'blue-bottle', name: 'Blue Bottle Coffee', category: 'Cafe', location: 'Austin, TX', added: '2 hours ago', image: 'https://images.pexels.com/photos/3952080/pexels-photo-3952080.jpeg' },
+  { id: 'sunrise-medical', name: 'Sunrise Medical Center', category: 'Hospital', location: 'Phoenix, AZ', added: '5 hours ago', image: 'https://images.pexels.com/photos/31499386/pexels-photo-31499386.jpeg' },
+  { id: 'riverside-park', name: 'Riverside Park', category: 'Park', location: 'Denver, CO', added: '1 day ago', image: 'https://images.unsplash.com/photo-1568480289356-5a75d0fd47fc' },
+  { id: 'marriott-downtown', name: 'Marriott Downtown', category: 'Hotel', location: 'Nashville, TN', added: '1 day ago', image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa' },
+  { id: 'exxon-dallas', name: 'Exxon Gas Station', category: 'Fuel', location: 'Dallas, TX', added: '2 days ago', image: 'https://images.unsplash.com/photo-1545459720-aac8509eb02c?q=80&w=1600' },
+]
+
+export const RECENTLY_VIEWED = [
+  { id: 'starbucks-chicago', name: 'Starbucks', category: 'Cafe', location: 'Chicago, IL', viewed: 'Just now', image: 'https://images.pexels.com/photos/3952080/pexels-photo-3952080.jpeg' },
+  { id: 'central-park', name: 'Central Park', category: 'Park', location: 'New York, NY', viewed: '10 mins ago', image: 'https://images.unsplash.com/photo-1568480289356-5a75d0fd47fc' },
+  { id: 'hyatt-regency', name: 'Hyatt Regency', category: 'Hotel', location: 'Chicago, IL', viewed: '1 hour ago', image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa' },
+  { id: 'shell-houston', name: 'Shell Gas Station', category: 'Fuel', location: 'Houston, TX', viewed: '2 hours ago', image: 'https://images.unsplash.com/photo-1545459720-aac8509eb02c?q=80&w=1600' },
+  { id: 'cleveland-clinic', name: 'Cleveland Clinic', category: 'Hospital', location: 'Cleveland, OH', viewed: 'Yesterday', image: 'https://images.pexels.com/photos/31499386/pexels-photo-31499386.jpeg' },
+]
+
+export const WHY_FEATURES = [
+  { icon: 'Layers', title: 'Comprehensive', desc: 'Millions of places across the USA' },
+  { icon: 'BadgeCheck', title: 'Accurate', desc: 'Real-time data from trusted sources' },
+  { icon: 'Zap', title: 'Easy to Use', desc: 'Find what you need in seconds' },
+  { icon: 'Clock', title: 'Always Updated', desc: 'Fresh data added every day' },
+  { icon: 'HeartHandshake', title: '100% Free', desc: 'No hidden fees, ever' },
+]
+
+export const NAV_LINKS = [
+  { href: '/', label: 'Home' },
+  { href: '/categories', label: 'Categories' },
+  { href: '/states', label: 'States' },
+  { href: '/cities', label: 'Cities' },
+  { href: '/add-business', label: 'Add Business' },
+  { href: '/blog', label: 'Blog' },
+]
+
+export const FOOTER_COLS = [
+  { title: 'Explore', links: [
+    { href: '/categories', label: 'Categories' },
+    { href: '/states', label: 'States' },
+    { href: '/cities', label: 'Cities' },
+    { href: '/featured', label: 'Popular Places' },
+    { href: '/recent', label: 'Newly Added' },
+  ]},
+  { title: 'For Businesses', links: [
+    { href: '/add-business', label: 'Add Business' },
+    { href: '/login', label: 'Business Login' },
+    { href: '/claim', label: 'Claim Your Business' },
+    { href: '/api', label: 'Business API' },
+  ]},
+  { title: 'Resources', links: [
+    { href: '/blog', label: 'Blog' },
+    { href: '/help', label: 'Help Center' },
+    { href: '/contact', label: 'Contact Us' },
+    { href: '/sitemap', label: 'Sitemap' },
+  ]},
+  { title: 'Legal', links: [
+    { href: '/privacy', label: 'Privacy Policy' },
+    { href: '/terms', label: 'Terms of Service' },
+    { href: '/cookies', label: 'Cookie Policy' },
+    { href: '/dmca', label: 'DMCA' },
+  ]},
+]
