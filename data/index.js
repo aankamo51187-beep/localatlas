@@ -29,6 +29,15 @@ export const CATEGORIES = [
   { slug: 'more', name: 'More', icon: 'MoreHorizontal', count: 'View all', color: '#64748B' },
 ]
 
+export const TOP_RATED = [
+  { id: 'cleveland-clinic', name: 'Cleveland Clinic', category: 'Hospital', location: 'Cleveland, OH', rating: 4.9, reviews: 2100, image: 'https://images.pexels.com/photos/31499386/pexels-photo-31499386.jpeg' },
+  { id: 'central-park', name: 'Central Park', category: 'Park', location: 'New York, NY', rating: 4.9, reviews: 3400, image: 'https://images.unsplash.com/photo-1568480289356-5a75d0fd47fc' },
+  { id: 'golden-gate', name: 'Golden Gate Park', category: 'Park', location: 'San Francisco, CA', rating: 4.8, reviews: 1300, image: 'https://images.unsplash.com/photo-1450149632596-3ef25a62011a' },
+  { id: 'grand-hyatt-ny', name: 'Grand Hyatt Hotel', category: 'Hotel', location: 'New York, NY', rating: 4.7, reviews: 890, image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa' },
+  { id: 'copper-lantern', name: 'The Copper Lantern', category: 'Restaurant', location: 'Brooklyn, NY', rating: 4.9, reviews: 1284, image: 'https://images.pexels.com/photos/2387675/pexels-photo-2387675.jpeg' },
+  { id: 'starbucks-chicago', name: 'Starbucks', category: 'Cafe', location: 'Chicago, IL', rating: 4.8, reviews: 1200, image: 'https://images.pexels.com/photos/3952080/pexels-photo-3952080.jpeg' },
+]
+
 export const FEATURED_PLACES = [
   {
     id: 'starbucks-chicago',
