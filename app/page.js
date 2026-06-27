@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
   Search, MapPin, Star, ChevronRight, ChevronLeft, ArrowRight, ChevronDown,
-  UtensilsCrossed, Hotel, HeartPulse, Trees, Fuel, Coffee, GraduationCap, ShoppingBag, Landmark, MoreHorizontal,
+  UtensilsCrossed, Hotel, HeartPulse, Trees, Fuel, Coffee, GraduationCap, ShoppingBag, Landmark, Scissors, MoreHorizontal,
   Layers, BadgeCheck, Zap, Clock, HeartHandshake,
   Mail, Twitter, Instagram, Facebook, Linkedin, Building2, Globe2, Flame
 } from 'lucide-react'
@@ -22,7 +22,7 @@ import {
 } from '@/data'
 
 const ICON_MAP = {
-  UtensilsCrossed, Hotel, HeartPulse, Trees, Fuel, Coffee, GraduationCap, ShoppingBag, Landmark, MoreHorizontal,
+  UtensilsCrossed, Hotel, HeartPulse, Trees, Fuel, Coffee, GraduationCap, ShoppingBag, Landmark, Scissors, MoreHorizontal,
   Layers, BadgeCheck, Zap, Clock, HeartHandshake,
 }
 
@@ -31,35 +31,36 @@ const POPULAR_SEARCHES = ['Coffee near me', 'Best brunch', 'Family hotels', 'Urg
 /* ---------------- HERO ---------------- */
 function Hero() {
   return (
-    <section className="relative overflow-hidden hero-bg text-white pt-12 pb-12 lg:pt-16 lg:pb-16">
-      <div className="absolute inset-0 opacity-[0.06] pointer-events-none"
-           style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.7) 1px, transparent 1px)', backgroundSize: '44px 44px' }} />
+    <section className="relative overflow-hidden hero-bg text-white pt-24 pb-10 lg:pt-28 lg:pb-12">
+      {/* Soft ambient orbs only, no grid */}
+      <div className="absolute -top-40 -right-32 h-[420px] w-[420px] rounded-full bg-blue-500/15 blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-40 -left-32 h-[420px] w-[420px] rounded-full bg-indigo-500/15 blur-[120px] pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* LEFT */}
-          <div>
+          <div className="lg:col-span-7">
             <motion.h1
               initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-              className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight text-balance"
+              className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.06] tracking-tight text-balance"
             >
               Discover Places<br/>Across the <span className="text-blue-400">USA</span>
             </motion.h1>
-            <p className="mt-5 text-base lg:text-lg text-slate-300/90 max-w-xl leading-relaxed">
+            <p className="mt-4 text-base text-slate-300/90 max-w-xl leading-relaxed">
               Find restaurants, hotels, hospitals, parks and thousands of places near you.
             </p>
 
             {/* Search bar with 4 fields */}
-            <div className="mt-7 p-2 bg-white rounded-2xl shadow-2xl shadow-blue-950/40 flex flex-col md:flex-row gap-2 max-w-3xl">
-              <div className="relative flex-1">
+            <div className="mt-6 p-2 bg-white rounded-2xl shadow-2xl shadow-blue-950/40 flex flex-col md:flex-row gap-2 w-full">
+              <div className="relative flex-[1.5]">
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                 <Input placeholder="What are you looking for?" className="h-11 pl-10 border-0 bg-transparent text-slate-900 placeholder:text-slate-400 focus-visible:ring-0 text-sm" />
               </div>
-              <div className="relative flex-1 md:max-w-[200px] md:border-l md:border-slate-200">
+              <div className="relative flex-1 md:border-l md:border-slate-200">
                 <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                 <Input placeholder="City, State or Zip Code" className="h-11 pl-10 border-0 bg-transparent text-slate-900 placeholder:text-slate-400 focus-visible:ring-0 text-sm" />
               </div>
-              <div className="relative md:max-w-[170px] md:border-l md:border-slate-200">
+              <div className="relative md:flex-1 md:max-w-[190px] md:border-l md:border-slate-200">
                 <select className="h-11 pl-3.5 pr-9 w-full appearance-none border-0 bg-transparent text-slate-900 text-sm focus:outline-none cursor-pointer">
                   <option>All Categories</option>
                   {CATEGORIES.filter(c => c.slug !== 'more').map(c => (
@@ -73,7 +74,7 @@ function Hero() {
               </Button>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2">
+            <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className="text-[11px] uppercase tracking-widest text-slate-400 mr-1">Popular:</span>
               {POPULAR_SEARCHES.map(s => (
                 <button key={s} className="px-2.5 py-1 text-xs rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 text-slate-200 transition">{s}</button>
@@ -82,34 +83,33 @@ function Hero() {
           </div>
 
           {/* RIGHT — USA Map */}
-          <div className="relative h-[360px] sm:h-[440px] lg:h-[520px] animate-float">
+          <div className="relative lg:col-span-5 h-[320px] sm:h-[380px] lg:h-[420px] animate-float">
             <UsaMap />
           </div>
         </div>
 
-        {/* Stats Bar */}
-        <div className="mt-10 lg:mt-14 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm divide-x divide-white/10 grid grid-cols-2 md:grid-cols-4 overflow-hidden">
-          {STATS.map((s, i) => {
-            const tones = {
-              blue: 'bg-blue-600 text-white',
-              sky: 'bg-blue-500 text-white',
-              emerald: 'bg-emerald-500 text-white',
-              amber: 'bg-amber-500 text-white',
-            }
-            const ICONS = [MapPin, Building2, Building2, Layers]
-            const Icon = ICONS[i]
-            return (
-              <div key={s.label} className="flex items-center gap-4 px-5 py-5 lg:px-7 lg:py-6">
-                <span className={`h-10 w-10 rounded-full grid place-items-center ${tones[s.color]} shadow-md`}>
-                  <Icon className="h-5 w-5" strokeWidth={2.2} />
-                </span>
-                <div>
-                  <div className="font-display text-2xl lg:text-3xl font-bold tracking-tight text-white">{s.value}</div>
-                  <div className="text-xs text-slate-400 mt-0.5">{s.label}</div>
+        {/* Stats Bar — refined */}
+        <div className="mt-10 lg:mt-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6">
+            {STATS.map((s, i) => {
+              const gradients = [
+                'from-blue-300 to-blue-500',
+                'from-sky-300 to-cyan-400',
+                'from-emerald-300 to-teal-400',
+                'from-amber-300 to-orange-400',
+              ]
+              return (
+                <div key={s.label} className={`relative px-6 lg:px-8 ${i !== 0 ? 'md:border-l md:border-white/10' : ''}`}>
+                  <div className={`font-display text-4xl lg:text-5xl font-extrabold tracking-tight bg-gradient-to-br ${gradients[i]} bg-clip-text text-transparent`}>
+                    {s.value}
+                  </div>
+                  <div className="mt-1.5 text-xs uppercase tracking-[0.18em] text-slate-400 font-medium">
+                    {s.label}
+                  </div>
                 </div>
-              </div>
-            )
-          })}
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>
@@ -147,7 +147,7 @@ function CategoriesSection() {
           action="View all categories"
           actionHref="/categories"
         />
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-10 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-11 gap-3">
           {CATEGORIES.map(cat => {
             const Icon = ICON_MAP[cat.icon]
             const isMore = cat.slug === 'more'

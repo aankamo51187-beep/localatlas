@@ -26,6 +26,7 @@ export const CATEGORIES = [
   { slug: 'schools', name: 'Schools', icon: 'GraduationCap', count: '22K Places', color: '#8B5CF6' },
   { slug: 'shopping', name: 'Shopping', icon: 'ShoppingBag', count: '27K Places', color: '#EC4899' },
   { slug: 'banks', name: 'Banks', icon: 'Landmark', count: '15K Places', color: '#14B8A6' },
+  { slug: 'salons', name: 'Salons', icon: 'Scissors', count: '11K Places', color: '#D946EF' },
   { slug: 'more', name: 'More', icon: 'MoreHorizontal', count: 'View all', color: '#64748B' },
 ]
 
