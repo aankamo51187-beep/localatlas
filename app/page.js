@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
-  ChevronRight, ChevronLeft, ArrowRight, Clock,
+  ChevronRight, ChevronLeft, ArrowRight, Clock, Star,
   UtensilsCrossed, Hotel, HeartPulse, Trees, Fuel, Coffee, GraduationCap, ShoppingBag, Landmark, MoreHorizontal,
   Layers, BadgeCheck, Zap, HeartHandshake,
   Mail,
@@ -24,7 +24,7 @@ import StateCard from '@/components/cards/StateCard'
 import SearchBar from '@/components/search/SearchBar'
 import {
   STATS, CATEGORIES, FEATURED_PLACES, POPULAR_CITIES,
-  POPULAR_STATES, RECENTLY_ADDED, WHY_FEATURES,
+  POPULAR_STATES, RECENTLY_ADDED, RECENTLY_VIEWED, TOP_RATED, WHY_FEATURES,
 } from '@/data'
 
 const ICON_MAP = {
@@ -173,10 +173,10 @@ function FeaturedSection() {
           ref={ref}
           tabIndex={0}
           aria-label="Featured places carousel"
-          className="flex gap-5 overflow-x-auto pb-2 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 scrollbar-hide snap-x snap-mandatory scroll-smooth focus:outline-none"
+          className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide snap-x snap-mandatory scroll-smooth focus:outline-none"
         >
           {FEATURED_PLACES.slice(0, 6).map((p, i) => (
-            <div key={p.id} className="snap-start shrink-0 w-[260px] sm:w-[300px]">
+            <div key={p.id} className="snap-start shrink-0 w-[calc((100%-4*1rem)/5)] min-w-[220px]">
               <PlaceCard place={p} priority={i < 3} />
             </div>
           ))}
@@ -204,44 +204,86 @@ function CitiesSection() {
   )
 }
 
-/* ---------------- RECENTLY ADDED ---------------- */
-function RecentlyAddedSection() {
+/* ---------------- ACTIVITY ROW: Recently Added | Recently Viewed | Top Rated ---------------- */
+function ActivityRow() {
+  const blocks = [
+    {
+      title: 'Recently Added',
+      action: '/recent',
+      items: RECENTLY_ADDED.map(item => ({
+        id: item.id, image: item.image, title: item.name,
+        sub: `${item.category} · ${item.location}`,
+        right: item.added,
+        badge: 'New',
+      })),
+    },
+    {
+      title: 'Recently Viewed',
+      action: '/recent-views',
+      items: RECENTLY_VIEWED.map(item => ({
+        id: item.id, image: item.image, title: item.name,
+        sub: `${item.category} · ${item.location}`,
+        right: item.viewed,
+      })),
+    },
+    {
+      title: 'Top Rated Places',
+      action: '/search?sort=rating',
+      items: TOP_RATED.map(item => ({
+        id: item.id, image: item.image, title: item.name,
+        sub: `${item.category} · ${item.location}`,
+        rightNode: (
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-800">
+            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
+            {item.rating}
+          </span>
+        ),
+      })),
+    },
+  ]
+
   return (
-    <section className="py-12 lg:py-16 bg-white" aria-labelledby="recent-heading">
+    <section className="py-12 lg:py-16 bg-white" aria-labelledby="activity-heading">
       <Container>
-        <div id="recent-heading">
-          <SectionHeader eyebrow="Just in" title="Recently Added" subtitle="Fresh businesses added to LocalAtlas this week." action="View all" actionHref="/recent" />
-        </div>
-        <CardGrid cols="lg:grid-cols-5">
-          {RECENTLY_ADDED.map(item => (
-            <Link
-              key={item.id}
-              href={`/places/${item.id}`}
-              className="group relative bg-white rounded-2xl overflow-hidden border border-slate-200/70 shadow-soft transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-cardHover focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-              aria-label={`${item.name}, ${item.category} in ${item.location}, added ${item.added}`}
-            >
-              <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" aria-hidden="true" />
-                <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold uppercase tracking-wider">New</span>
+        <h2 id="activity-heading" className="sr-only">Recently Added, Recently Viewed and Top Rated Places</h2>
+        <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
+          {blocks.map(block => (
+            <div key={block.title}>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-display text-xl font-extrabold tracking-tight text-slate-900">{block.title}</h3>
+                <Link href={block.action} className="group inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded">
+                  View all <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
               </div>
-              <div className="p-3.5">
-                <h3 className="font-display font-bold text-sm text-slate-900 leading-tight truncate group-hover:text-blue-600 transition-colors">{item.name}</h3>
-                <div className="text-[11px] text-slate-500 mt-1 truncate">{item.category} · {item.location}</div>
-                <div className="mt-2 inline-flex items-center gap-1 text-[11px] text-slate-500">
-                  <Clock className="h-3 w-3" aria-hidden="true" /> Added {item.added}
-                </div>
+              <div className="rounded-2xl border border-slate-200 bg-white shadow-soft divide-y divide-slate-100 overflow-hidden">
+                {block.items.slice(0, 5).map(item => (
+                  <Link
+                    key={item.id}
+                    href={`/places/${item.id}`}
+                    className="flex items-center gap-3 p-3 hover:bg-slate-50 transition group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  >
+                    <div className="h-12 w-12 rounded-lg overflow-hidden bg-slate-100 shrink-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={item.image} alt={item.title} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-semibold text-sm text-slate-900 truncate group-hover:text-blue-600 transition">{item.title}</div>
+                      <div className="text-xs text-slate-500 truncate">{item.sub}</div>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      {item.right && <span className="text-xs text-slate-500 hidden sm:inline">{item.right}</span>}
+                      {item.rightNode && <span className="hidden sm:inline">{item.rightNode}</span>}
+                      {item.badge && (
+                        <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">{item.badge}</span>
+                      )}
+                      {!item.badge && !item.rightNode && <ChevronRight className="h-4 w-4 text-slate-400 group-hover:text-blue-600 transition" />}
+                    </div>
+                  </Link>
+                ))}
               </div>
-            </Link>
+            </div>
           ))}
-        </CardGrid>
+        </div>
       </Container>
     </section>
   )
@@ -353,8 +395,8 @@ export default function App() {
       <CategoriesSection />
       <FeaturedSection />
       <CitiesSection />
-      <RecentlyAddedSection />
       <StatesSection />
+      <ActivityRow />
       <WhySection />
       <NewsletterSection />
       <Footer />
