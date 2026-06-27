@@ -18,7 +18,7 @@ export default function PlaceCard({ place, priority = false }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" aria-hidden="true" />
 
-        <div className="absolute top-3 left-3 flex items-center gap-2">
+        <div className="absolute top-3 left-3 right-14 flex flex-col items-start gap-1.5">
           {place.open ? (
             <Badge tone="open">
               <span className="h-1.5 w-1.5 rounded-full bg-white motion-safe:animate-pulse" aria-hidden="true" /> Open Now

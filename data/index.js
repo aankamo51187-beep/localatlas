@@ -179,7 +179,16 @@ export const WHY_FEATURES = [
   { icon: 'HeartHandshake', title: '100% Free', desc: 'No hidden fees, ever' },
 ]
 
-export const NAV_LINKS = [
+export const BLOG_POSTS = [
+  { slug: 'best-coffee-shops-new-york', title: 'The 12 best coffee shops in New York City right now', excerpt: 'From West Village hideaways to Brooklyn roasters — our editors\u2019 favorite cups in NYC.', category: 'Cafes', author: 'Maya Patel', date: 'Jun 18, 2025', readTime: '6 min', image: 'https://images.pexels.com/photos/3952080/pexels-photo-3952080.jpeg' },
+  { slug: 'hidden-parks-los-angeles', title: '7 hidden parks in Los Angeles only locals know about', excerpt: 'Skip the crowds at Griffith. These quiet oases are LA\u2019s best-kept green secrets.', category: 'Parks', author: 'Diego Vargas', date: 'Jun 15, 2025', readTime: '5 min', image: 'https://images.unsplash.com/photo-1568480289356-5a75d0fd47fc' },
+  { slug: 'boutique-hotels-miami', title: 'Where to stay in Miami: 10 boutique hotels with soul', excerpt: 'From Art Deco icons to design-forward newcomers \u2014 your guide to South Florida sleeps.', category: 'Hotels', author: 'Ava Chen', date: 'Jun 12, 2025', readTime: '8 min', image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa' },
+  { slug: 'chicago-deep-dish-pizza', title: 'A pilgrim\u2019s guide to Chicago deep-dish pizza', excerpt: 'Pequod\u2019s, Lou Malnati\u2019s, Pizzano\u2019s \u2014 we tried them all so you don\u2019t have to.', category: 'Restaurants', author: 'Tomas Reyes', date: 'Jun 8, 2025', readTime: '7 min', image: 'https://images.pexels.com/photos/2387675/pexels-photo-2387675.jpeg' },
+  { slug: 'ev-charging-roadtrip', title: 'EV charging guide: a 50-state road trip', excerpt: 'Planning a coast-to-coast electric trip? Here\u2019s where to plug in across America.', category: 'Gas Stations', author: 'Priya Shah', date: 'Jun 4, 2025', readTime: '9 min', image: 'https://images.unsplash.com/photo-1545459720-aac8509eb02c?q=80&w=1600' },
+  { slug: 'shopping-soho-nyc', title: 'A perfect afternoon shopping in SoHo, NYC', excerpt: 'Concept stores, vintage gems and the boutiques worth the trip downtown.', category: 'Shopping', author: 'Lena Wright', date: 'May 30, 2025', readTime: '6 min', image: 'https://images.unsplash.com/photo-1481437156560-3205f6a55735' },
+]
+
+
   { href: '/', label: 'Home' },
   { href: '/categories', label: 'Categories' },
   { href: '/states', label: 'States' },
