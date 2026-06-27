@@ -26,7 +26,6 @@ export const CATEGORIES = [
   { slug: 'schools', name: 'Schools', icon: 'GraduationCap', count: '22K Places', color: '#8B5CF6' },
   { slug: 'shopping', name: 'Shopping', icon: 'ShoppingBag', count: '27K Places', color: '#EC4899' },
   { slug: 'banks', name: 'Banks', icon: 'Landmark', count: '15K Places', color: '#14B8A6' },
-  { slug: 'salons', name: 'Salons', icon: 'Scissors', count: '11K Places', color: '#D946EF' },
   { slug: 'more', name: 'More', icon: 'MoreHorizontal', count: 'View all', color: '#64748B' },
 ]
 
@@ -119,6 +118,12 @@ export const POPULAR_CITIES = [
   { slug: 'houston', name: 'Houston', state: 'Texas', count: '46,720', image: 'https://images.unsplash.com/photo-1557335200-a65f7f032602' },
   { slug: 'miami', name: 'Miami', state: 'Florida', count: '46,210', image: 'https://images.unsplash.com/photo-1535498730771-e735b998cd64' },
   { slug: 'seattle', name: 'Seattle', state: 'Washington', count: '38,780', image: 'https://images.unsplash.com/photo-1502175353174-a7a70e73b362' },
+  { slug: 'san-francisco', name: 'San Francisco', state: 'California', count: '42,180', image: 'https://images.unsplash.com/photo-1450149632596-3ef25a62011a' },
+  { slug: 'boston', name: 'Boston', state: 'Massachusetts', count: '32,560', image: 'https://images.unsplash.com/photo-1572947650440-e8a97ef053b2?q=80&w=1600' },
+  { slug: 'philadelphia', name: 'Philadelphia', state: 'Pennsylvania', count: '29,840', image: 'https://images.unsplash.com/photo-1569761316261-9a8696fa2ca3?q=80&w=1600' },
+  { slug: 'austin', name: 'Austin', state: 'Texas', count: '34,120', image: 'https://images.unsplash.com/photo-1531218150217-54595bc2b934?q=80&w=1600' },
+  { slug: 'denver', name: 'Denver', state: 'Colorado', count: '27,510', image: 'https://images.unsplash.com/photo-1518309535414-1aabc2c1bb18?q=80&w=1600' },
+  { slug: 'atlanta', name: 'Atlanta', state: 'Georgia', count: '31,290', image: 'https://images.unsplash.com/photo-1575917649705-5b59aaa12e6b?q=80&w=1600' },
 ]
 
 export const POPULAR_STATES = [
@@ -128,6 +133,12 @@ export const POPULAR_STATES = [
   { slug: 'new-york', name: 'New York', count: '1.6M', image: 'https://images.unsplash.com/photo-1518235506717-e1ed3306a89b' },
   { slug: 'illinois', name: 'Illinois', count: '780K', image: 'https://images.unsplash.com/photo-1597933534024-debb6104af15' },
   { slug: 'washington', name: 'Washington', count: '512K', image: 'https://images.unsplash.com/photo-1502175353174-a7a70e73b362' },
+  { slug: 'pennsylvania', name: 'Pennsylvania', count: '690K', image: 'https://images.unsplash.com/photo-1569761316261-9a8696fa2ca3?q=80&w=1600' },
+  { slug: 'georgia', name: 'Georgia', count: '620K', image: 'https://images.unsplash.com/photo-1575917649705-5b59aaa12e6b?q=80&w=1600' },
+  { slug: 'colorado', name: 'Colorado', count: '480K', image: 'https://images.unsplash.com/photo-1518309535414-1aabc2c1bb18?q=80&w=1600' },
+  { slug: 'massachusetts', name: 'Massachusetts', count: '540K', image: 'https://images.unsplash.com/photo-1572947650440-e8a97ef053b2?q=80&w=1600' },
+  { slug: 'arizona', name: 'Arizona', count: '430K', image: 'https://images.unsplash.com/photo-1605649461784-edc01e4caab7?q=80&w=1600' },
+  { slug: 'nevada', name: 'Nevada', count: '360K', image: 'https://images.unsplash.com/photo-1605833556091-3ed16dde6e9e?q=80&w=1600' },
 ]
 
 export const RECENTLY_ADDED = [

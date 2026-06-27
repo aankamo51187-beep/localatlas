@@ -26,7 +26,7 @@ const ICON_MAP = {
   Layers, BadgeCheck, Zap, Clock, HeartHandshake,
 }
 
-const POPULAR_SEARCHES = ['Coffee near me', 'Best brunch', 'Family hotels', 'Urgent care', 'EV charging']
+const POPULAR_SEARCHES = ['Coffee near me', 'Best brunch', 'Family hotels', 'Salons', 'Urgent care', 'EV charging']
 
 /* ---------------- HERO ---------------- */
 function Hero() {
@@ -88,22 +88,34 @@ function Hero() {
           </div>
         </div>
 
-        {/* Stats Bar — refined */}
+        {/* Stats Bar — centered, colored values */}
         <div className="mt-10 lg:mt-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6">
+          <div className="flex flex-wrap items-center justify-center gap-y-8 max-w-4xl mx-auto">
             {STATS.map((s, i) => {
-              const gradients = [
-                'from-blue-300 to-blue-500',
-                'from-sky-300 to-cyan-400',
-                'from-emerald-300 to-teal-400',
-                'from-amber-300 to-orange-400',
+              const colors = [
+                'text-blue-400',
+                'text-cyan-300',
+                'text-emerald-400',
+                'text-amber-400',
+              ]
+              const dot = [
+                'bg-blue-400',
+                'bg-cyan-300',
+                'bg-emerald-400',
+                'bg-amber-400',
               ]
               return (
-                <div key={s.label} className={`relative px-6 lg:px-8 ${i !== 0 ? 'md:border-l md:border-white/10' : ''}`}>
-                  <div className={`font-display text-4xl lg:text-5xl font-extrabold tracking-tight bg-gradient-to-br ${gradients[i]} bg-clip-text text-transparent`}>
-                    {s.value}
+                <div
+                  key={s.label}
+                  className={`flex-1 min-w-[140px] text-center px-6 lg:px-8 ${i !== 0 ? 'md:border-l md:border-white/10' : ''}`}
+                >
+                  <div className="flex items-center justify-center gap-2">
+                    <span className={`h-1.5 w-1.5 rounded-full ${dot[i]} shadow-[0_0_10px] ${i === 0 ? 'shadow-blue-400/70' : i === 1 ? 'shadow-cyan-300/70' : i === 2 ? 'shadow-emerald-400/70' : 'shadow-amber-400/70'}`} />
+                    <div className={`font-display text-4xl lg:text-5xl font-extrabold tracking-tight ${colors[i]}`}>
+                      {s.value}
+                    </div>
                   </div>
-                  <div className="mt-1.5 text-xs uppercase tracking-[0.18em] text-slate-400 font-medium">
+                  <div className="mt-2 text-xs uppercase tracking-[0.22em] text-slate-400 font-medium">
                     {s.label}
                   </div>
                 </div>
@@ -147,7 +159,7 @@ function CategoriesSection() {
           action="View all categories"
           actionHref="/categories"
         />
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-11 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-10 gap-3">
           {CATEGORIES.map(cat => {
             const Icon = ICON_MAP[cat.icon]
             const isMore = cat.slug === 'more'
